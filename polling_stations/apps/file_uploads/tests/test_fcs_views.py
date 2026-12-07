@@ -158,7 +158,7 @@ class TestFcsElectionSelectView(FcsViewTestCase):
             {"id": 1, "name": "Election 1", "electionDate": isoformat_date_during_bst}
         ]
 
-        with mock.patch("file_uploads.fcs_views.requests.get", return_value=mock_resp):
+        with mock.patch("file_uploads.utils.requests.get", return_value=mock_resp):
             response = self.client.get(url)
         self.assertRedirects(
             response,
@@ -254,7 +254,7 @@ class TestFcsSnapshotDataView(FcsViewTestCase):
     def test_valid_post(self):
         self.client.force_login(self.staff_user)
 
-        with mock.patch("file_uploads.fcs_views.requests.get") as mock_get:
+        with mock.patch("file_uploads.utils.requests.get") as mock_get:
             mock_get.return_value.status_code = 200
             mock_get.return_value.text = '{"data": "some data"}'
             with mock.patch("file_uploads.fcs_views.boto3.client") as mock_client:

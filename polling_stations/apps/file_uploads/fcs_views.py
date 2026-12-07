@@ -1,8 +1,6 @@
 import datetime as dt
-from urllib.parse import urljoin
 
 import boto3
-import requests
 
 from django.conf import settings
 from django.contrib import messages
@@ -21,6 +19,7 @@ from data_finder.helpers.every_election import EEFetcher, EEWrapper
 from .forms import ElectionDateForm, ElectionForm
 from .mixins import StaffUserRequiredMixin
 from .models import Upload
+from .utils import fcs_get
 
 
 class FcsDateSelectView(StaffUserRequiredMixin, TemplateView):
@@ -75,13 +74,10 @@ class FcsElectionSelectView(StaffUserRequiredMixin, TemplateView):
     template_name = "file_uploads/fcs/election_select.html"
 
     def get_elections_for_date(self, council, date):
-        resp = requests.get(
-            urljoin(council.fcscredential.url, "/api/DemocracyClub/Election/"),
-            headers={
-                "Accept": "*/*",
-                "User-Agent": "Scraper/DemocracyClub",
-                "X-API-KEY": council.fcscredential.token,
-            },
+        resp = fcs_get(
+            council.fcscredential.url,
+            "/api/DemocracyClub/Election/",
+            council.fcscredential.token,
         )
         resp.raise_for_status()
         elections = resp.json()
@@ -181,16 +177,10 @@ class FcsSnapshotDataView(StaffUserRequiredMixin, TemplateView):
             cache.set(cache_key, True, timeout=40)
 
         try:
-            resp = requests.get(
-                urljoin(
-                    council.fcscredential.url,
-                    f"/api/DemocracyClub/Election/{election_id}/PollingStation",
-                ),
-                headers={
-                    "Accept": "*/*",
-                    "User-Agent": "Scraper/DemocracyClub",
-                    "X-API-KEY": council.fcscredential.token,
-                },
+            resp = fcs_get(
+                council.fcscredential.url,
+                f"/api/DemocracyClub/Election/{election_id}/PollingStation",
+                council.fcscredential.token,
             )
 
             resp.raise_for_status()
