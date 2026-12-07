@@ -1,5 +1,6 @@
 import time
 from datetime import timedelta
+from urllib.parse import urlsplit
 
 from commitment import GitHubClient, GitHubCredentials
 from data_importers.import_script import ImportScript
@@ -7,6 +8,7 @@ from django.conf import settings
 from django.contrib.auth.models import User
 from django.contrib.gis.db import models
 from django.contrib.postgres.aggregates import BoolAnd, StringAgg
+from django.core.exceptions import ValidationError
 from django.core.mail import EmailMessage
 from django.db.models import Case, Exists, Func, OuterRef, Q, Value, When
 from django.template.loader import render_to_string
@@ -323,12 +325,34 @@ class File(models.Model):
         return status_to_emoji(self.status)
 
 
+def validate_fcs_url(value):
+    FCS_DOMAIN_SUFFIX = ".electionspro.co.uk"
+
+    error = ValidationError(
+        "Enter just the domain in the form "
+        f"https://<subdomain>{FCS_DOMAIN_SUFFIX} (no path, port, query or fragment)"
+    )
+    parts = urlsplit(value)
+    hostname = parts.hostname or ""
+    subdomain = hostname.removesuffix(FCS_DOMAIN_SUFFIX)
+    if (
+        parts.scheme != "https"
+        or not hostname.endswith(FCS_DOMAIN_SUFFIX)
+        or not subdomain
+        or parts.netloc != hostname
+        or parts.path not in ("", "/")
+        or parts.query
+        or parts.fragment
+    ):
+        raise error
+
+
 class FcsCredential(models.Model):
     council = models.OneToOneField(
         "councils.Council",
         on_delete=models.CASCADE,
     )
-    url = models.URLField()
+    url = models.URLField(validators=[validate_fcs_url])
     token = models.CharField(max_length=255)
 
     def __str__(self):
