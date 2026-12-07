@@ -1,9 +1,12 @@
 import os
+from urllib.parse import urljoin
 
 from councils.models import Council, UserCouncils
 from django.db.models import Q
 
 from polling_stations.settings.constants.uploads import CUSTOM_DOMAINS
+
+import requests
 
 
 def get_domain(request):
@@ -43,3 +46,13 @@ def assign_councils_to_user(user):
 
     for council in councils:
         UserCouncils.objects.update_or_create(user=user, council=council)
+
+
+def fcs_get(base, url, token, *args, **kwargs):
+    headers = kwargs.get("headers", {})
+    headers["Accept"] = "*/*"
+    headers["User-Agent"] = "Scraper/DemocracyClub"
+    headers["X-API-KEY"] = token
+    kwargs["headers"] = headers
+
+    return requests.get(urljoin(base, url), *args, **kwargs)
