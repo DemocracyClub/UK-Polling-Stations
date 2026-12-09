@@ -80,7 +80,7 @@ class Command(BaseCommand):
             # Get all results as a list of tuples
             results_list = list(
                 results.values_list(
-                    "uprn", "address", "postcode", "address_type", "location_wkt"
+                    "uprn", "address", "postcode", "location_wkt", "address_type"
                 )
             )
 
