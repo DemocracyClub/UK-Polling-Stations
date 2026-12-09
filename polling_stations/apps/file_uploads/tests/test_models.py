@@ -9,6 +9,7 @@ class ValidateFcsUrlTest(SimpleTestCase):
         "https://foo.electionspro.co.uk/",
         "https://foo-bar.electionspro.co.uk",
         "https://foo.bar.electionspro.co.uk",
+        "https://foo.fcssoftware.co.uk",
     ]
 
     invalid_urls = [
@@ -18,6 +19,7 @@ class ValidateFcsUrlTest(SimpleTestCase):
         "foo.electionspro.co.uk",
         "https://electionspro.co.uk",
         "https://.electionspro.co.uk",
+        "https://fcssoftware.co.uk",
         "https://foo.electionspro.com",
         "https://foo.electionspro.co.uk.evil.com",
         "https://fooelectionspro.co.uk",
