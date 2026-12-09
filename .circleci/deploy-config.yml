@@ -264,9 +264,9 @@ jobs:
         name: "Publish a new Sentry Release"
         command: |
           curl -sL https://sentry.io/get-cli/ | bash
-          sentry-cli releases --org democracy-club-gp new $CIRCLE_SHA1 --project wdiv
-          sentry-cli releases --org democracy-club-gp set-commits --auto $CIRCLE_SHA1 --ignore-missing
-          sentry-cli releases --org democracy-club-gp finalize $CIRCLE_SHA1
+          sentry release create --org democracy-club-gp --project wdiv "$CIRCLE_SHA1"
+          sentry release set-commits --org democracy-club-gp --auto "$CIRCLE_SHA1"
+          sentry release finalize --org democracy-club-gp "$CIRCLE_SHA1"
     # In the event the deployment has failed, alert the dev team
     - slack/notify:
         event: fail
