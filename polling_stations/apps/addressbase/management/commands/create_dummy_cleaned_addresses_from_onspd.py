@@ -60,9 +60,6 @@ class Command(BaseCommand):
                 pk__in=Subquery(existing_postcodes)
             )
             .exclude(
-                pcds__startswith="BT"  # Exclude postcodes in Northern Ireland
-            )
-            .exclude(
                 pcds__startswith="GY"  # Exclude postcodes in Guernsey
             )
             .exclude(
