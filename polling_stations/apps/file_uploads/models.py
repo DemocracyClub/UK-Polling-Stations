@@ -326,19 +326,19 @@ class File(models.Model):
 
 
 def validate_fcs_url(value):
-    FCS_DOMAIN_SUFFIX = ".electionspro.co.uk"
-
+    FCS_DOMAIN_SUFFIXES = (".electionspro.co.uk", ".fcssoftware.co.uk")
     error = ValidationError(
         "Enter just the domain in the form "
-        f"https://<subdomain>{FCS_DOMAIN_SUFFIX} (no path, port, query or fragment)"
+        + " or ".join(f"https://<subdomain>{s}" for s in FCS_DOMAIN_SUFFIXES)
+        + " (no path, port, query or fragment)"
     )
     parts = urlsplit(value)
     hostname = parts.hostname or ""
-    subdomain = hostname.removesuffix(FCS_DOMAIN_SUFFIX)
+    suffix = next((s for s in FCS_DOMAIN_SUFFIXES if hostname.endswith(s)), None)
     if (
         parts.scheme != "https"
-        or not hostname.endswith(FCS_DOMAIN_SUFFIX)
-        or not subdomain
+        or suffix is None
+        or not hostname.removesuffix(suffix)
         or parts.netloc != hostname
         or parts.path not in ("", "/")
         or parts.query
