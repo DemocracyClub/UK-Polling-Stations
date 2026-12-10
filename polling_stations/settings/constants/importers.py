@@ -15,7 +15,7 @@ class EONIImportScheme(models.TextChoices):
     LOCAL = ("LOCAL", "Local (Council Elections)")
 
 
-EONI_IMPORT_SCHEME = EONIImportScheme.NATIONAL
+EONI_IMPORT_SCHEME = EONIImportScheme.LOCAL
 
 SHOW_EONI_STATIONS_ALL_THE_TIME = False
 if os.environ.get("SHOW_EONI_STATIONS_ALL_THE_TIME", False) in ("True", "true", "1"):
