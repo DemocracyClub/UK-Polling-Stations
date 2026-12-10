@@ -46,7 +46,7 @@ class Command(BaseStationsImporter, CsvMixin):
     csv_encoding = "utf-8"
     eoni_csv_encoding = "latin-1"
     additional_report_councils = NIR_IDS
-    elections = []
+    elections = ["2027-05-06"]
     address_counts = {council_id: 0 for council_id in NIR_IDS}
     deduced_addresses = {}
     removed_addresses = 0
