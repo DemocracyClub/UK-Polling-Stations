@@ -36,6 +36,9 @@
     {#    {% include "fragments/register_to_vote.html" %}#}
     {% if has_election %}
         {% include "fragments/you_dont_need_poll_card.html" %}
+        {% if territory == 'NI' %}
+            {% include "fragments/ni_polling_place_consultation.html" %}
+        {% endif %}
         {% include "fragments/info_on_your_candidates.html" %}
         {% include "fragments/generic_accessibility.html" %}
     {% endif %}
