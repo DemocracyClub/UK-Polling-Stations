@@ -3,9 +3,13 @@ from data_importers.management.commands import BaseXpressDemocracyClubCsvImporte
 
 class Command(BaseXpressDemocracyClubCsvImporter):
     council_id = "HCK"
-    addresses_name = "2026-06-25/2026-06-01-merged/merged.tsv"
-    stations_name = "2026-06-25/2026-06-01-merged/merged.tsv"
-    elections = ["2026-06-25"]
+    addresses_name = (
+        "2027-01-21/2026-12-15T10:14:24.976088/Democracy_Club__21January2027.tsv"
+    )
+    stations_name = (
+        "2027-01-21/2026-12-15T10:14:24.976088/Democracy_Club__21January2027.tsv"
+    )
+    elections = ["2027-01-21"]
     csv_encoding = "windows-1252"
     csv_delimiter = "\t"
 
