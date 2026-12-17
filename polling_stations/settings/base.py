@@ -419,6 +419,9 @@ if DC_ENVIRONMENT := os.environ.get("DC_ENVIRONMENT", None):
 
 DEBUG_TOOLBAR = False
 
+# uk_geo_utils.Address duplicates addressbase.Address in shell_plus.
+SHELL_PLUS_DONT_LOAD = ["uk_geo_utils.Address"]
+
 # import application constants
 from .constants.asana import *  # noqa
 from .constants.councils import *  # noqa
