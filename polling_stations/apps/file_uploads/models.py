@@ -13,6 +13,7 @@ from django.core.mail import EmailMessage
 from django.db.models import Case, Exists, Func, OuterRef, Q, Value, When
 from django.template.loader import render_to_string
 from django.utils import timezone
+from django.utils.text import slugify
 from django.utils.timezone import now
 from requests import HTTPError
 from sentry_sdk import capture_message
@@ -160,9 +161,9 @@ class Upload(models.Model):
 
     @property
     def branch_name(self):
-        return f"import-{self.gss.short_name}-{self.election_date}".lower().replace(
-            " ", "-"
-        )
+        # Council names can contain commas, ampersands, and spaces. Those
+        # characters are unsafe in a git branch name; slugify keeps it readable.
+        return slugify(f"import-{self.gss.short_name}-{self.election_date}")
 
     @property
     def gh_issue_number(self):
