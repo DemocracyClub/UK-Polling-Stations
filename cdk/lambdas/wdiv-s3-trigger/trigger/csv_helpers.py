@@ -1,5 +1,5 @@
 import csv
-from csv import excel
+from csv import excel, excel_tab
 
 import chardet
 
@@ -54,7 +54,7 @@ def get_dialect(sample, key):
     except csv.Error:
         # if that fails, make an assumption based on the file extension
         if key.lower().endswith(".tsv"):
-            return "\t"
+            return excel_tab
         return excel
 
 

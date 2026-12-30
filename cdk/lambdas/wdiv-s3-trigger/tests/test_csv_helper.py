@@ -1,3 +1,4 @@
+import io
 from pathlib import Path
 from unittest import TestCase
 
@@ -174,3 +175,15 @@ class CsvHelperTests(TestCase):
         utf8_shortbody = b"\n".join([f"foo-{x}".encode("utf-8") for x in range(5)])
         utf8_shortbody_sample = get_body_sample(utf8_shortbody)
         self.assertEqual(len(utf8_shortbody_sample.split(b"\n")), 5)
+
+    def test_invalid_unsniffable_tsv(self):
+        response = {
+            "ContentType": "text/tab-separated-values",
+            "Body": io.BytesIO(b"col1;col2;col3\nval1;val2;val3\n"),
+        }
+        report = get_csv_report(response, "semicolon-separated.tsv")
+        self.assertFalse(report["csv_valid"])
+        self.assertEqual(
+            "File has only 1 columns. We might have failed to detect the delimiter",
+            report["errors"][0],
+        )
