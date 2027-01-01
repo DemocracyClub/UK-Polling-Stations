@@ -18,11 +18,12 @@ from pollingstations.models import (
     AccessibilityInformation,
     PollingStation,
 )
-from uk_geo_utils.helpers import AddressSorter, Postcode
+from uk_geo_utils.helpers import Postcode
 
 from polling_stations.settings.constants.importers import EONIImportScheme
 from whitelabel.views import WhiteLabelTemplateOverrideMixin
 
+from .address_sort import AddressSorter
 from .forms import AddressSelectForm, PostcodeLookupForm
 from .helpers import (
     DirectionsHelper,
