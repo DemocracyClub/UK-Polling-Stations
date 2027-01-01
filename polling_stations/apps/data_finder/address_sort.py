@@ -36,17 +36,12 @@ class AddressSorter:
 
     def alphanum_key(self, tup):
         return [
-            self.convert(part)
-            for part in filter(None, re.split("([0-9]+)", tup[1]))
+            self.convert(part) for part in filter(None, re.split("([0-9]+)", tup[1]))
         ]
 
     def swap_fields(self, item):
         parts = self.alphanum_key(item)
-        if (
-            len(parts) > 1
-            and isinstance(parts[0], int)
-            and isinstance(parts[1], str)
-        ):
+        if len(parts) > 1 and isinstance(parts[0], int) and isinstance(parts[1], str):
             split = _house_suffix(parts[1])
             if split:
                 suffix, street = split
